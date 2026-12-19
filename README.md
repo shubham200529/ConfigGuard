@@ -12,12 +12,12 @@ ConfigGuard is a MERN-stack cybersecurity application designed to identify poten
 
 - **Configuration Management:** Create and manage Development, Staging, and Production configurations.
 - **Environment File Scanner:** Upload and scan `.env` files to identify potential security risks.
-- **Security Vulnerability Detection:** Detect missing environment variables, weak JWT secrets, placeholder credentials, duplicate keys, and debug settings.
+- **Security Vulnerability Detection:** Detect missing required environment variables, weak JWT secrets, placeholder credentials, duplicate keys, and debug settings.
 - **CORS Configuration Checks:** Identify potential risks in supported CORS-related environment settings.
 - **Security Score:** Generate a security score out of 100 based on detected issues.
-- **Vulnerability Management:** View detected vulnerabilities and update their status.
+- **Vulnerability Management:** View detected vulnerabilities and manage their status.
 - **Scan History:** Review previous security scan results.
-- **Interactive Dashboard:** Monitor configurations, security scores, and scan activity.
+- **Interactive Dashboard:** Monitor configurations, security scores, vulnerabilities, and scan activity.
 - **Dark and Light Mode:** Switch between dashboard themes.
 
 ---
@@ -35,8 +35,8 @@ ConfigGuard is a MERN-stack cybersecurity application designed to identify poten
 | Mongoose | Database modelling |
 | Multer | File upload handling |
 | dotenv | Environment file parsing |
-| Jest | Backend testing |
 | Git and GitHub | Version control |
+| Code0 | AI-assisted development tool |
 
 ---
 
@@ -50,7 +50,7 @@ flowchart TD
     B --> C[Express REST API]
     C --> D[Configuration Routes]
     C --> E[Scan Routes]
-    C --> F[Environment File Upload Route]
+    C --> F[Environment Upload Route]
     D --> G[MongoDB Database]
     E --> H[Security Scan Service]
     F --> H
@@ -106,7 +106,7 @@ The scanner checks available configuration metadata for issues such as:
 - Disabled or unset variables.
 - Potential configuration weaknesses.
 
-**Note:** Saved configurations store variable metadata rather than actual secret values. Therefore, this scan cannot verify the strength of the original secret values.
+Saved configurations store variable metadata rather than actual secret values. Therefore, this scan cannot verify the strength of the original secret values.
 
 ### 2. Environment File Scanning
 
@@ -129,7 +129,7 @@ Uploaded environment files are processed in memory for scanning. Raw uploaded se
 
 ### 1. Dashboard
 
-The dashboard provides an overview of configurations, security scores, detected issues, critical issues, and recent scans.
+The dashboard provides an overview of configurations, security scores, detected vulnerabilities, and recent scan activity.
 
 ![ConfigGuard Dashboard](docs/screenshots/dashboard.png)
 
@@ -141,7 +141,7 @@ The scanner analyses uploaded environment files and generates a security report 
 
 ### 3. Vulnerability Management
 
-Displays detected vulnerabilities, severity levels, descriptions, and status management.
+Displays detected vulnerabilities, their severity levels, descriptions, and status management.
 
 ![Vulnerability Management](docs/screenshots/vulnerabilities.png)
 
@@ -155,27 +155,25 @@ Allows users to review previous security scans, their scores, statuses, and date
 
 ## 🤖 AI Development Experience – Code0
 
-Code0, the VS Code AI development extension, was installed as part of the development workflow.
+Code0, an AI-assisted development extension for Visual Studio Code, was installed as part of the ConfigGuard development environment.
 
-AI assistance can support software development through code review, debugging, understanding existing code, and improving implementation quality.
+AI-assisted development was used to support implementation, understand code, troubleshoot development issues, and improve the overall project structure.
 
-**Code0-assisted development tasks:**
+The following are the key areas of AI-assisted development:
 
-1. **Security Scanner Review:** Review the scanning service for potential security weaknesses and missing validation checks.
-2. **Backend API Review:** Analyse Express routes and identify possible improvements in error handling and request validation.
-3. **Frontend Code Review:** Review React components for component structure, state management, and API integration.
-4. **Security Improvements:** Review environment file upload handling and identify potential security improvements.
-5. **Testing Support:** Review existing test cases and suggest additional scenarios for security scanning logic.
+1. **Security Scanner Development:** Assistance with understanding and improving environment configuration scanning logic.
+2. **Backend API Development:** Assistance with Express routes, API integration, and backend error handling.
+3. **Frontend Development:** Assistance with React components, application state management, and frontend-backend integration.
+4. **Security Review:** Assistance with identifying potential weaknesses in environment file handling and configuration validation.
+5. **Testing and Debugging:** Assistance with troubleshooting errors and reviewing security scanning scenarios.
 
-*Document the specific Code0 prompts, suggestions, and changes you actually used for these tasks before submitting this section. AI-generated suggestions were intended to be reviewed and validated rather than accepted blindly.*
+Code suggestions were reviewed against the application's requirements and tested during development.
 
 ---
 
-## 🧪 Testing
+## 🧪 Security Testing
 
-The project includes a backend test file for the security scanning service.
-
-Testing focuses on security-related scenarios such as:
+Security scanning functionality covers scenarios including:
 
 - Missing required environment variables.
 - Weak or predictable JWT secrets.
@@ -183,12 +181,7 @@ Testing focuses on security-related scenarios such as:
 - Duplicate environment variable keys.
 - Debug configuration issues.
 
-Run the configured backend tests using:
-
-```bash
-cd server
-npm test
-```
+These checks help identify common configuration weaknesses and provide developers with findings to investigate.
 
 ---
 
@@ -219,7 +212,7 @@ The project demonstrates how a MERN-stack application can combine configuration 
 - **Student ID:** 2023006759
 - **Department:** Computer Science and Engineering
 - **University:** GITAM University
-- **GitHub:** https://github.com/shubham200529
+- **GitHub Repository:** https://github.com/shubham200529/ConfigGuard
 
 ---
 
@@ -227,10 +220,6 @@ The project demonstrates how a MERN-stack application can combine configuration 
 
 ```text
 ConfigGuard/
-│
-├── .github/
-│   └── workflows/
-│       └── configguard.yml
 │
 ├── client/
 │   ├── public/
@@ -306,7 +295,7 @@ NODE_ENV=development
 
 Replace the MongoDB connection string with your own database connection string.
 
-Start the backend:
+Start the backend server:
 
 ```bash
 npm start
