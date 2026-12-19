@@ -24,3 +24,11 @@ build/
 coverage/
 .DS_Store
 npm-debug.log*
+# Environment files
+.env
+.env.*
+*.env
+server/.env
+client/.env
+
+# Keep environment files out of GitHub
