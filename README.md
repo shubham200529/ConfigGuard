@@ -340,4 +340,23 @@ http://localhost:5173
 Make sure both the backend and frontend servers are running.
 
 Open the frontend in your browser and start using ConfigGuard.
+📸 Application Screenshots
+1. Dashboard
+   The dashboard provides an overview of configuration security, scan results, and detected vulnerabilities.
+   <img width="1910" height="1022" alt="image" src="https://github.com/user-attachments/assets/b1b41565-f479-45ab-8021-5690021b4bb0" />
+2. Environment File Scanner
+   Upload and scan .env files to identify potential security misconfigurations.
+   <img width="1907" height="1031" alt="image" src="https://github.com/user-attachments/assets/48185756-a586-4299-bcb8-7228c4a8c32a" />
+   <img width="1915" height="975" alt="image" src="https://github.com/user-attachments/assets/a4416ce1-591a-4396-9150-7b6c975d16ec" />
+3.Vulnerability Management
+Review detected security issues and their severity.
+<img width="1913" height="975" alt="image" src="https://github.com/user-attachments/assets/67cb35bf-3c98-4db5-9804-a26c84a75f6b" />
+4. Scan History
+   View previous configuration scan results and track security findings.
+   <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/c2f8efe0-255f-437f-85a5-9fb422b02675" />
+
+
+
+
+
 
